@@ -75,6 +75,11 @@ export const apiClient = {
     axios.get<string>(`/api/v1/projects/${name}/logs/${pod}?tail_lines=${tail}`, { responseType: 'text' }).then((r) => r.data),
   createProject: (req: CreateProjectRequest) => api.post('/projects', req).then((r) => r.data),
   health: () => axios.get('/health').then((r) => r.data),
+  // Billing
+  getBillingStatus: () => api.get('/billing/status').then((r) => r.data),
+  getPlans: () => api.get('/billing/plans').then((r) => r.data),
+  createCheckout: (plan: string) => api.post('/billing/checkout', { plan }).then((r) => r.data),
+  createPortal: () => api.post('/billing/portal').then((r) => r.data),
 };
 
 export interface CreateProjectRequest {

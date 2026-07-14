@@ -21,7 +21,7 @@ from fastapi.responses import JSONResponse
 from app.config import Settings, get_settings
 from app.core.auth import auth_middleware
 from app.core.k8s_client import get_k8s_client
-from app.routers import config, create, health, lifecycle, logs, projects
+from app.routers import billing, config, create, health, lifecycle, logs, projects
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(config.router)           # /api/v1/projects/{name}/config/{cm}
     app.include_router(create.router)           # /api/v1/projects (POST)
     app.include_router(logs.router)             # /api/v1/projects/{name}/logs/{pod}
+    app.include_router(billing.router)          # /api/v1/billing (checkout, portal, webhook, status)
 
     # Generic exception handler — never expose stack traces
     @app.exception_handler(Exception)

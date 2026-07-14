@@ -14,7 +14,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.8.17 /uv /usr/local/bin/uv
 
 WORKDIR /build
 COPY pyproject.toml ./
-RUN uv venv /opt/venv && uv pip install --python /opt/venv/bin/python fastapi 'uvicorn[standard]' pydantic pydantic-settings kubernetes bcrypt
+RUN uv venv /opt/venv && uv pip install --python /opt/venv/bin/python fastapi 'uvicorn[standard]' pydantic pydantic-settings kubernetes bcrypt stripe
 
 COPY app ./app
 

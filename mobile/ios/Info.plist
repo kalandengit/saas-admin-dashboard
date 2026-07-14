@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  iOS App Transport Security (ATS) exception — allows HTTP to the VPS IP.
+  The dashboard runs on HTTP (not HTTPS) for now. This is scoped to the
+  VPS IP only; all other traffic uses ATS defaults (HTTPS-only).
+
+  After running `flutter create .`, merge this into ios/Runner/Info.plist
+  inside the top-level <dict>:
+-->
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>172.236.240.38</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+            <key>NSIncludesSubdomains</key>
+            <false/>
+            <key>NSTemporaryExceptionMinimumTLSVersion</key>
+            <string>TLSv1.0</string>
+        </dict>
+        <!-- For local dev -->
+        <key>localhost</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+        </dict>
+    </dict>
+</dict>

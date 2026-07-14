@@ -1,0 +1,100 @@
+---
+# SaaS Admin Dashboard — K8s deployment
+# Runs in the 'dashboard' namespace with the dashboard-admin ServiceAccount
+# (created by k8s-cluster/bootstrap.sh or dashboard-rbac.yaml).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saas-admin-dashboard
+  namespace: dashboard
+  labels:
+    app.kubernetes.io/name: saas-admin-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: saas-admin-dashboard
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: saas-admin-dashboard
+    spec:
+      serviceAccountName: dashboard-admin
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: dashboard
+          image: saas-admin-dashboard:latest  # replace with registry/image:tag
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: DASH_ENV
+              value: "production"
+            - name: DASH_DB_PATH
+              value: "/data/dashboard.db"
+            - name: DASH_MANAGED_NAMESPACES
+              value: "ems,quran,kolibri-studio,simplecode"
+            - name: DASH_CORS_ORIGINS
+              value: "*"
+            # Admin credentials — username + bcrypt hash
+            - name: DASH_ADMIN_USERNAME
+              value: "admin"
+            - name: DASH_ADMIN_PASSWORD_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: dashboard-secrets
+                  key: admin-password-hash
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: data
+          emptyDir: {}  # SQLite metadata — ephemeral. Use PVC for persistence.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: saas-admin-dashboard
+  namespace: dashboard
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: saas-admin-dashboard
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30000

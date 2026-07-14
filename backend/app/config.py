@@ -8,6 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -43,6 +44,16 @@ class Settings(BaseSettings):
     # Generate a hash with: python -c "import bcrypt; print(bcrypt.hashpw(b'YOUR_PASSWORD', bcrypt.gensalt()).decode())"
     admin_username: str = "admin"
     admin_password_hash: str = ""  # bcrypt hash; empty = auth disabled (dev only)
+
+    # --- Stripe billing ---
+    # Empty = Stripe disabled (dev mode). Set in production via K8s Secret.
+    stripe_secret_key: SecretStr = SecretStr("")
+    stripe_webhook_secret: SecretStr = SecretStr("")
+    stripe_price_id_pro: str = ""
+    stripe_price_id_enterprise: str = ""
+    # Frontend URL for Stripe Checkout success/cancel redirects
+    stripe_checkout_success_url: str = "http://localhost:5173/billing?status=success"
+    stripe_checkout_cancel_url: str = "http://localhost:5173/billing?status=cancel"
 
     # --- Environment ---
     env: str = "dev"

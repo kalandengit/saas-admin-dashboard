@@ -71,7 +71,25 @@ class ApiEndpoints {
 
   // --- Logs ---
 
-  Future<String> getLogs(String project, String pod, {int tailLines = 100}) async {
+  Future<String> getLogs(String project, String pod, {int tailLines = 200}) async {
     return _client.getText('/api/v1/projects/$project/logs/$pod?tail_lines=$tailLines');
+  }
+
+  // --- Billing ---
+
+  Future<Map<String, dynamic>> getBillingStatus() async {
+    return _client.get('/api/v1/billing/status', parser: (d) => d as Map<String, dynamic>);
+  }
+
+  Future<List<dynamic>> getPlans() async {
+    return _client.get('/api/v1/billing/plans', parser: (d) => d as List);
+  }
+
+  Future<Map<String, dynamic>> createCheckout(String plan) async {
+    return _client.post('/api/v1/billing/checkout', body: {'plan': plan}, parser: (d) => d as Map<String, dynamic>);
+  }
+
+  Future<Map<String, dynamic>> createPortal() async {
+    return _client.post('/api/v1/billing/portal', parser: (d) => d as Map<String, dynamic>);
   }
 }

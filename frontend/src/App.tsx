@@ -1,10 +1,11 @@
 import { Routes, Route, Link, NavLink } from 'react-router';
 import { Box, AppBar, Toolbar, Typography, Container, Button } from '@mui/material';
-import { Dashboard as DashboardIcon, Add as AddIcon, Settings as SettingsIcon } from '@mui/icons-material';
+import { Dashboard as DashboardIcon, Add as AddIcon, Settings as SettingsIcon, CreditCard as BillingIcon } from '@mui/icons-material';
 import { DashboardPage } from './pages/DashboardPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { CreateProjectPage } from './pages/CreateProjectPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { BillingPage } from './pages/BillingPage';
 
 const navStyle = ({ isActive }: { isActive: boolean }) => ({
   color: isActive ? 'primary.contrastText' : 'inherit',
@@ -31,6 +32,9 @@ export function App() {
             <NavLink to="/create" style={navStyle}>
               <Button color="inherit" startIcon={<AddIcon />}>New Project</Button>
             </NavLink>
+            <NavLink to="/billing" style={navStyle}>
+              <Button color="inherit" startIcon={<BillingIcon />}>Billing</Button>
+            </NavLink>
             <NavLink to="/settings" style={navStyle}>
               <Button color="inherit" startIcon={<SettingsIcon />}>Settings</Button>
             </NavLink>
@@ -42,6 +46,7 @@ export function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/projects/:name" element={<ProjectDetailPage />} />
           <Route path="/create" element={<CreateProjectPage />} />
+          <Route path="/billing" element={<BillingPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<DashboardPage />} />
         </Routes>

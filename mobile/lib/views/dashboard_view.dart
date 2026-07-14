@@ -7,6 +7,7 @@ import '../widgets/loading_indicator.dart';
 import 'project_detail_view.dart';
 import 'create_project_view.dart';
 import 'settings_view.dart';
+import 'billing_view.dart';
 
 /// Dashboard screen — project list with status badges, pull-to-refresh, auto-poll.
 class DashboardView extends StatefulWidget {
@@ -40,6 +41,14 @@ class _DashboardViewState extends State<DashboardView> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const CreateProjectView()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.credit_card),
+            tooltip: 'Billing',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const BillingView()),
             ),
           ),
           IconButton(

@@ -10,6 +10,7 @@ import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/project_list_viewmodel.dart';
 import 'viewmodels/project_detail_viewmodel.dart';
 import 'viewmodels/create_project_viewmodel.dart';
+import 'viewmodels/billing_viewmodel.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,12 @@ class SaaSDashboardApp extends StatelessWidget {
             api: context.read<ApiEndpoints>(),
           ),
           update: (_, api, __) => CreateProjectViewModel(api: api),
+        ),
+        ChangeNotifierProxyProvider<ApiEndpoints, BillingViewModel>(
+          create: (context) => BillingViewModel(
+            api: context.read<ApiEndpoints>(),
+          ),
+          update: (_, api, __) => BillingViewModel(api: api),
         ),
       ],
       child: MaterialApp(

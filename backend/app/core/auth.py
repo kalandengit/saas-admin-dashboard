@@ -29,6 +29,10 @@ async def auth_middleware(request: Request, call_next):
     if request.url.path == "/health":
         return await call_next(request)
 
+    # Stripe webhook is exempt — verified via HMAC signature, not Basic Auth
+    if request.url.path == "/api/v1/billing/webhook" and request.method == "POST":
+        return await call_next(request)
+
     # Check for Authorization header
     auth_header = request.headers.get("Authorization")
     if not auth_header or not auth_header.startswith("Basic "):
